@@ -267,7 +267,7 @@ $('#fBack').onclick=()=>showAuth('login');
 function sendCode(u){
   const code=String(Math.floor(100000+Math.random()*900000));
   fReset={user:u,code,exp:Date.now()+10*60*1000};
-  showEmail(u.email,'Your password reset code',['Hello '+u.name+',','Use this code to reset your AR & Payment Tracker password. It expires in 10 minutes.'],code);
+  showEmail(u.email,'Your password reset code',['Hello '+u.name+',','Use this code to reset your Accounts Receivable & Payment Tracker password. It expires in 10 minutes.'],code);
 }
 $('#signupForm').addEventListener('submit',e=>{
   e.preventDefault();
@@ -283,7 +283,7 @@ $('#signupForm').addEventListener('submit',e=>{
   DB.users.push({u:un,p:pw,name:n,role,email:em});save();
   ['sn','se','su','sp','sp2'].forEach(id=>$('#'+id).value='');
   showAuth('login');$('#lu').value=un;$('#lp').value='';$('#lmsg').textContent='Account created. A confirmation email was sent to '+maskEmail(em)+'.';
-  showEmail(em,'Welcome to AR & Payment Tracker',['Hello '+n+',','Your '+role+' account was created. Your username is: '+un+'.','You can now log in and start recording customer credit and payments.']);
+  showEmail(em,'Welcome to Accounts Receivable & Payment Tracker',['Hello '+n+',','Your '+role+' account was created. Your username is: '+un+'.','You can now log in and start recording customer credit and payments.']);
 });
 $('#fResend').onclick=()=>{if(fReset){sendCode(fReset.user);$('#ferr').textContent=''}};
 $('#forgotForm').addEventListener('submit',e=>{
@@ -303,7 +303,7 @@ $('#forgotForm').addEventListener('submit',e=>{
   if(pw!==$('#fp2').value)return err('The two passwords do not match.');
   const u=fReset.user;u.p=pw;save();
   resetForgot();showAuth('login');$('#lu').value=u.u;$('#lp').value='';$('#lmsg').textContent='Password updated. A confirmation email was sent to '+maskEmail(u.email)+'.';
-  showEmail(u.email,'Your password was changed',['Hello '+u.name+',','The password for your AR & Payment Tracker account (username: '+u.u+') was just changed.','If you did not do this, contact the business owner right away.']);
+  showEmail(u.email,'Your password was changed',['Hello '+u.name+',','The password for your Accounts Receivable & Payment Tracker account (username: '+u.u+') was just changed.','If you did not do this, contact the business owner right away.']);
 });
 
 function go(v,p=null){
